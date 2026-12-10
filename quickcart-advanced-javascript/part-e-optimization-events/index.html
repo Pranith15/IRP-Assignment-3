@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="QuickCart examples for JavaScript performance and DOM events."
+    />
+    <title>QuickCart | Performance &amp; Events</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="QuickCart home">
+        <span class="brand-mark" aria-hidden="true">Q</span>
+        <span>QuickCart</span>
+      </a>
+      <span class="header-label">JavaScript Lab <span>05 / 06</span></span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">PART E · PERFORMANCE &amp; DOM EVENTS</p>
+        <h1>Make every interaction <span>count.</span></h1>
+        <p class="intro-copy">
+          Explore debouncing, throttling, memoization, event bubbling, and
+          delegation with practical QuickCart examples.
+        </p>
+        <div class="concept-pills" aria-label="Concepts covered">
+          <span>Debounce</span>
+          <span>Throttle</span>
+          <span>Memoize</span>
+          <span>Delegate</span>
+        </div>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel search-panel" aria-labelledby="search-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">01 · DEBOUNCE</p>
+              <h2 id="search-title">Find a product</h2>
+            </div>
+            <span class="timing-badge">500 ms</span>
+          </div>
+          <p class="panel-copy">
+            Search runs only after you stop typing for half a second.
+          </p>
+          <label class="field-label" for="product-search">Search products</label>
+          <div class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input
+              id="product-search"
+              type="search"
+              placeholder="Try “headphones”"
+              autocomplete="off"
+            />
+          </div>
+          <p id="search-status" class="inline-status" aria-live="polite">
+            Showing all products.
+          </p>
+          <div id="product-list" class="product-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel memo-panel" aria-labelledby="memo-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">02 · MEMOIZATION</p>
+              <h2 id="memo-title">Reuse a calculation</h2>
+            </div>
+            <span class="icon-badge" aria-hidden="true">ƒ</span>
+          </div>
+          <p class="panel-copy">
+            The wrapper caches each price-and-percentage pair in a closure.
+            Run the same inputs twice to see a cache hit.
+          </p>
+          <div id="memo-actions" class="button-stack">
+            <button class="button button-primary" data-price="5000" data-percentage="10">
+              Calculate ₹5,000 at 10%
+            </button>
+            <button class="button button-secondary" data-price="5000" data-percentage="10">
+              Repeat the same calculation
+            </button>
+            <button class="button button-secondary" data-price="5000" data-percentage="20">
+              Calculate ₹5,000 at 20%
+            </button>
+          </div>
+          <ul id="memo-log" class="activity-log" aria-live="polite">
+            <li class="log-placeholder">Your calculation history will appear here.</li>
+          </ul>
+        </section>
+
+        <section class="panel propagation-panel" aria-labelledby="propagation-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">03 · BUBBLING</p>
+              <h2 id="propagation-title">Follow the click</h2>
+            </div>
+            <span class="icon-badge icon-badge-warm" aria-hidden="true">↗</span>
+          </div>
+          <p class="panel-copy">
+            The first button bubbles to its parent. The second stops the event
+            before it reaches the parent.
+          </p>
+          <div id="propagation-demo" class="propagation-stage">
+            <span class="stage-label">PARENT CONTAINER</span>
+            <div class="button-row">
+              <button id="bubble-button" class="button button-primary demo-action" type="button">
+                Bubble click
+              </button>
+              <button id="stop-button" class="button button-secondary demo-action" type="button">
+                Stop propagation
+              </button>
+            </div>
+          </div>
+          <ol id="event-log" class="activity-log event-log" aria-live="polite">
+            <li class="log-placeholder">Click a button to inspect the event path.</li>
+          </ol>
+        </section>
+
+        <section class="panel scroll-panel" aria-labelledby="scroll-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">04 · THROTTLE</p>
+              <h2 id="scroll-title">Scroll at your pace</h2>
+            </div>
+            <span class="timing-badge">1000 ms</span>
+          </div>
+          <p class="panel-copy">
+            Scroll the page. The handler updates no more than once per second.
+          </p>
+          <div class="scroll-readout">
+            <span class="scroll-dot" aria-hidden="true"></span>
+            <p id="scroll-status" aria-live="polite">Scroll the page to run the handler.</p>
+          </div>
+          <div class="scroll-track" aria-hidden="true">
+            <span></span>
+          </div>
+          <p class="scroll-hint">Keep scrolling to test the throttle interval ↓</p>
+        </section>
+      </div>
+
+      <section class="takeaway" aria-label="Event delegation explanation">
+        <div class="takeaway-icon" aria-hidden="true">↳</div>
+        <div>
+          <p class="eyebrow">05 · EVENT DELEGATION</p>
+          <h2>One listener. Every Remove button.</h2>
+          <p>
+            The product list uses one parent click listener. It checks
+            <code>event.target</code> to find the clicked Remove button, then
+            removes that product—even after the list is updated.
+          </p>
+        </div>
+      </section>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <p class="eyebrow">THE IDEAS, SIMPLY</p>
+        <h2 id="notes-title">What to remember</h2>
+        <div class="notes-grid">
+          <article class="note-card">
+            <h3>Debounce vs. throttle</h3>
+            <p>
+              Debounce waits until events pause, so it suits search suggestions.
+              Throttle limits how often work runs during ongoing activity, so it
+              suits scroll and resize handlers.
+            </p>
+          </article>
+          <article class="note-card">
+            <h3>Memoization</h3>
+            <p>
+              Memoization saves a function’s result for its inputs and reuses it
+              later. A closure keeps the cache available between calls.
+            </p>
+          </article>
+          <article class="note-card">
+            <h3>Bubbling</h3>
+            <p>
+              A bubbling event travels from its target up through ancestor
+              elements. <code>stopPropagation()</code> prevents that travel.
+            </p>
+          </article>
+          <article class="note-card">
+            <h3>Delegation &amp; event targets</h3>
+            <p>
+              Delegation handles child events on a shared parent, including
+              future children. <code>target</code> is the originating element;
+              <code>currentTarget</code> is the element running the listener.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <span>QUICKCART JAVASCRIPT LAB</span>
+        <span>Built with vanilla JavaScript</span>
+      </footer>
+    </main>
+  </body>
+</html>
